@@ -1,11 +1,3 @@
-databases:
-  - name: pawpreview-validation-db
-    databaseName: pawpreview_validation_db
-    user: pawpreview_validation_db_user
-    plan: free
-    region: virginia
-    postgresMajorVersion: 16
-
 services:
   - type: web
     name: pawpreview-validation
@@ -18,7 +10,7 @@ services:
     envVars:
       - key: DATABASE_URL
         fromDatabase:
-          name: pawpreview-validation-db
+          name: pawpreview-validation-db-v2
           property: connectionString
       - key: ADMIN_PASSWORD
         sync: false
