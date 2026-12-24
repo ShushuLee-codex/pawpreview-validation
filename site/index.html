@@ -3,155 +3,216 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>PawPreview — See their pet on your product, before they buy</title>
-  <meta name="description" content="A Shopify app for custom pet and print-on-demand stores. Shoppers upload a pet photo and see a realistic preview on your portraits, mugs, blankets, or tees in seconds.">
-  <meta name="robots" content="index,follow">
+  <title>PawPreview — Show the finished pet gift before they buy</title>
+  <meta name="description" content="A Shopify app for pet merch shops. Customers upload a pet photo and see it in your styles, on the products you actually sell. Flat monthly plans, no per-item fee.">
+  <meta name="robots" content="noindex, nofollow">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <header class="site">
-    <div class="wrap nav">
-      <a class="wordmark" href="#top">
-        <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true">
-          <rect width="28" height="28" rx="8" fill="#C24D1E"/>
-          <ellipse cx="9" cy="10" rx="2.2" ry="2.7" fill="#fff"/>
-          <ellipse cx="19" cy="10" rx="2.2" ry="2.7" fill="#fff"/>
-          <ellipse cx="6.8" cy="15.2" rx="1.8" ry="2.3" fill="#fff"/>
-          <ellipse cx="21.2" cy="15.2" rx="1.8" ry="2.3" fill="#fff"/>
-          <ellipse cx="14" cy="18.2" rx="4.2" ry="3.3" fill="#fff"/>
-        </svg>
-        PawPreview
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="wordmark" href="#top" aria-label="PawPreview home">
+        <img src="favicon.svg" alt="" width="28" height="28">
+        <span>PawPreview</span>
       </a>
-      <a class="nav-cta" href="#trial">Reserve your trial</a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#how">How it works</a>
+        <a href="#styles">Styles</a>
+        <a href="#products">Products</a>
+        <a href="#pricing">Pricing</a>
+      </nav>
+      <a class="btn btn-primary nav-cta" href="#reserve">Reserve your trial</a>
     </div>
   </header>
 
-  <main id="top">
-    <div class="wrap hero">
-      <div>
-        <p class="eyebrow">For Shopify pet custom &amp; POD stores</p>
-        <h1>They upload a pet photo. Seconds later, they see it on your product.</h1>
-        <p class="lede">PawPreview is a Shopify app in early trial. It helps shoppers preview their pet on your custom portraits, mugs, blankets, tees, and other print-on-demand gifts — so they buy with confidence, and you spend less time on “this doesn’t look like my dog” emails.</p>
-        <div class="actions">
-          <a class="btn btn-primary" href="#trial">Reserve your trial</a>
-          <a class="btn btn-ghost" href="#demo">See a sample preview</a>
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">For Shopify pet merch shops</p>
+          <h1>Let customers see the finished gift before they buy.</h1>
+          <p class="lede">A shopper uploads a photo of their pet. PawPreview shows that same pet, in your styles, on the mug, shirt, or blanket you actually sell — so the order is for a gift they can already picture.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#reserve">Reserve your trial</a>
+            <a class="btn btn-ghost" href="#demo">See the preview</a>
+          </div>
+          <p class="trust-line">Built for Shopify pet portrait and print-on-demand shops. No per-item fee. A 14-day trial is planned; final terms follow the App Store listing.</p>
         </div>
-        <p class="note">Early access for founding merchants. No call required — just the form below.</p>
-      </div>
-      <figure class="hero-art">
-        <img src="images/product-mug.jpg" alt="Illustration of a golden retriever photo printed on a white mug">
-        <figcaption class="caption">Illustration — simulated preview, not a live render</figcaption>
-      </figure>
-    </div>
 
-    <section class="alt" id="problem">
+        <div class="stage" id="demo">
+          <div class="stage-bar">
+            <div class="source-pair">
+              <img id="source-thumb" src="images/source/corgi-square.jpg" alt="Original corgi photo used in this preview" width="56" height="56">
+              <div>
+                <p class="stage-kicker">Customer photo</p>
+                <p class="stage-status" id="stage-status">Watercolor × Mug</p>
+              </div>
+            </div>
+            <span class="badge" id="pending-badge" hidden>Preview loading</span>
+          </div>
+          <figure class="stage-frame">
+            <img id="stage-image" src="images/mockups/watercolor--mug.jpg" alt="Preview of the sample pet on a mug" width="1240" height="1094">
+            <figcaption>
+              Illustration only — the same dog, simulated style and product preview, not a live render or a fulfilled order.
+            </figcaption>
+          </figure>
+          <div class="stage-tools">
+            <button type="button" class="btn btn-ghost btn-small" id="print-btn">View print file</button>
+          </div>
+          <div class="picker">
+            <p class="picker-label" id="style-label">Style</p>
+            <div class="chips" id="style-chips" role="listbox" aria-labelledby="style-label"></div>
+          </div>
+          <div class="picker">
+            <p class="picker-label" id="product-label">Product</p>
+            <div class="chips" id="product-chips" role="listbox" aria-labelledby="product-label"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="problems" id="problems">
       <div class="wrap">
-        <h2>The photo is personal. The guesswork is expensive.</h2>
-        <p class="section-lead">Custom pet products sell on emotion. If shoppers cannot picture the finished piece, they hesitate — or they buy, then write in when the result is not what they imagined.</p>
-        <div class="pains">
-          <article class="card">
-            <h3>They cannot see the finished product</h3>
-            <p>A phone photo and a blank mug or blanket do not tell the same story. Many shoppers leave before they feel sure.</p>
+        <h2>The gap between a pet photo and a paid order</h2>
+        <div class="cards three">
+          <article>
+            <h3>They can’t picture it</h3>
+            <p>A flat photo of a dog does not look like a mug on a holiday table. Shoppers who can’t see the finished gift often leave without ordering.</p>
           </article>
-          <article class="card">
-            <h3>“This doesn’t look like my pet”</h3>
-            <p>Mismatched expectations create refunds, remakes, and long support threads after the order is already in motion.</p>
+          <article>
+            <h3>Handmade mockups don’t scale</h3>
+            <p>Holiday weeks multiply styles and SKUs. Building each preview by hand falls behind the inbox, or the shop simply doesn’t offer one.</p>
           </article>
-          <article class="card">
-            <h3>Manual mockups do not scale</h3>
-            <p>Sending proofs by hand works until holiday volume hits. A product-page preview can do that work in a few seconds.</p>
+          <article>
+            <h3>Returns start with “that’s not our dog”</h3>
+            <p>When the print doesn’t feel like the pet they uploaded, the gift comes back. A clear preview sets the expectation before checkout.</p>
           </article>
         </div>
       </div>
     </section>
 
-    <section id="how">
+    <section class="how" id="how">
       <div class="wrap">
         <h2>How it works</h2>
-        <p class="section-lead">Three steps on your product page. You keep selling through Shopify; billing for the app will run through the Shopify App Store.</p>
-        <div class="steps">
-          <article class="step">
-            <div class="num">STEP 1</div>
-            <h3>Shopper uploads a pet photo</h3>
-            <p>On your product page, they add the photo they already have — a phone snapshot is enough to start the preview.</p>
-          </article>
-          <article class="step">
-            <div class="num">STEP 2</div>
-            <h3>They see it on the product</h3>
-            <p>In a few seconds, they get a realistic preview of that pet on your portrait, mug, blanket, tee, or other POD item.</p>
-          </article>
-          <article class="step">
-            <div class="num">STEP 3</div>
-            <h3>They add to cart with confidence</h3>
-            <p>The preview is what they expected to receive. That means fewer “can you show me a mockup?” messages and fewer surprise refunds.</p>
-          </article>
-        </div>
+        <ol class="steps">
+          <li>
+            <span class="step-n">01</span>
+            <h3>The customer uploads a pet photo</h3>
+            <p>They start with the animal they already love, inside your Shopify store — not a generic catalog image.</p>
+          </li>
+          <li>
+            <span class="step-n">02</span>
+            <h3>They pick a style and see it on the product</h3>
+            <p>The same pet appears in your art styles, wrapped on the mug, printed on the shirt, or stretched on the canvas they are buying.</p>
+          </li>
+          <li>
+            <span class="step-n">03</span>
+            <h3>You get a print-ready file</h3>
+            <p>Each preview has a matching print layout with size and DPI. Billing stays in the Shopify App Store, on a flat monthly plan.</p>
+          </li>
+        </ol>
       </div>
     </section>
 
-    <section class="alt" id="demo">
+    <section class="styles" id="styles">
       <div class="wrap">
-        <h2>A sample preview</h2>
-        <p class="section-lead">The same pet photo, shown on a mug, a pillow, and a T-shirt. These images are illustrations created to show the idea — they are not live output from the app.</p>
-        <div class="demo-flow">
-          <figure class="demo-source">
-            <img src="images/pet-source.jpg" alt="Sample shopper photo of a golden retriever">
-            <figcaption>Shopper photo</figcaption>
-          </figure>
-          <div class="arrow" aria-hidden="true">→</div>
-          <div class="demo-products">
-            <div class="products">
-              <figure class="product">
-                <img src="images/product-mug.jpg" alt="Illustration of the same pet printed on a mug">
-                <figcaption>Mug</figcaption>
-              </figure>
-              <figure class="product">
-                <img src="images/product-pillow.jpg" alt="Illustration of the same pet printed on a throw pillow">
-                <figcaption>Pillow</figcaption>
-              </figure>
-              <figure class="product">
-                <img src="images/product-tee.jpg" alt="Illustration of the same pet printed on a T-shirt">
-                <figcaption>T-shirt</figcaption>
-              </figure>
-            </div>
-          </div>
+        <div class="section-head">
+          <h2>Eight styles, one pet</h2>
+          <p>Choose any of the eight styles below to preview the same pet on every product in the stage above.</p>
         </div>
-        <p class="demo-note">Illustration only — simulated product previews, not photographs of a live render or a fulfilled order.</p>
+        <div class="style-grid" id="style-grid"></div>
       </div>
     </section>
 
-    <section id="trial">
-      <div class="wrap offer">
-        <div>
-          <div class="chip">Founding trial · first 20 stores</div>
-          <h2>Reserve a founding trial</h2>
-          <p class="section-lead">We are validating demand before building the full Shopify app. If you sell custom pet products or POD gifts, tell us you want in. We will follow up by email — we will not book a video call.</p>
-          <ul>
-            <li>The first 20 stores get founding pricing, to be confirmed in the <strong>$19–$49 / month</strong> range.</li>
-            <li>Billing will go through the <strong>Shopify App Store</strong>, not a separate card or invoice.</li>
-            <li>We are not announcing a launch date yet. This form only reserves your interest in the early trial.</li>
-          </ul>
+    <section class="products" id="products">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Previews that follow the product, not a flat sticker</h2>
+          <p>Each mockup is built for the real surface: a mug’s curve, a shirt’s drape, a bauble’s highlight, a pillow’s fullness.</p>
         </div>
-        <div class="form-card" id="form">
-          <div id="form-success" class="success" hidden>
-            <h3>You’re on the list.</h3>
-            <p>Thanks — we received your request and will follow up by email if a founding trial spot is a fit.</p>
-          </div>
-          <form id="trial-form">
+        <div class="product-grid" id="product-grid"></div>
+      </div>
+    </section>
+
+    <section class="value" id="value">
+      <div class="wrap">
+        <h2>What this is for, for the shop</h2>
+        <div class="cards three">
+          <article>
+            <h3>Help the shopper say yes</h3>
+            <p>The listing shows the gift they will unwrap, in the style they chose, on the SKU in their cart.</p>
+          </article>
+          <article>
+            <h3>One flow for every style and SKU</h3>
+            <p>Eight styles and eight products in the first library — enough to cover a typical pet merch catalog without a new Photoshop file each time.</p>
+          </article>
+          <article>
+            <h3>Flat monthly pricing</h3>
+            <p>Planned plans are $19, $49, and $99 a month. No per-item fee, so a busy December does not change the software bill.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="pricing" id="pricing">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Simple monthly plans</h2>
+          <p>No per-item fee. A 14-day trial is planned. Plan names and limits will follow the Shopify App Store listing.</p>
+        </div>
+        <div class="price-grid">
+          <article class="price-card">
+            <h3>Starter</h3>
+            <p class="price"><span>$19</span> / month</p>
+            <ul>
+              <li>Core styles and product previews</li>
+              <li>Print-ready files</li>
+              <li>No per-item fee</li>
+            </ul>
+          </article>
+          <article class="price-card featured">
+            <p class="price-tag">Most shops will start here</p>
+            <h3>Shop</h3>
+            <p class="price"><span>$49</span> / month</p>
+            <ul>
+              <li>Full style and product library</li>
+              <li>Print-ready files</li>
+              <li>No per-item fee</li>
+            </ul>
+          </article>
+          <article class="price-card">
+            <h3>Studio</h3>
+            <p class="price"><span>$99</span> / month</p>
+            <ul>
+              <li>Highest planned volume and extras</li>
+              <li>Print-ready files</li>
+              <li>No per-item fee</li>
+            </ul>
+          </article>
+        </div>
+        <p class="price-foot">Final features per plan will be confirmed at listing. This page does not create a paid subscription.</p>
+      </div>
+    </section>
+
+    <section class="reserve" id="reserve">
+      <div class="wrap reserve-grid">
+        <div class="reserve-copy">
           <h2>Reserve your trial</h2>
-          <p class="section-lead">Takes about a minute. All fields except “most wanted feature” are required.</p>
-          <div id="form-errors" class="flashes" hidden></div>
-          <div id="form-wait" class="wait" hidden role="status" aria-live="polite">
-            <div class="spinner" aria-hidden="true"></div>
-            <div>
-              <strong>Waking the trial form…</strong>
-              <p>The sign-up service may take up to about a minute if it has been idle. Please keep this tab open.</p>
-            </div>
+          <p>Tell us about your shop and the price you would actually pay. We’ll only use this to follow up when the early trial is ready.</p>
+          <p class="aside">A 14-day trial is planned. There is no per-item fee on the planned $19 / $49 / $99 monthly plans. Terms follow the Shopify App Store listing.</p>
+        </div>
+        <div class="form-card">
+          <div id="form-success" class="form-success" hidden>
+            <h3>You’re on the list.</h3>
+            <p>Thanks — we’ll email you about the early trial. No other lists, and nothing is charged from this form.</p>
           </div>
+          <div id="form-wait" class="form-wait" hidden>
+            <strong>Waking the trial form…</strong>
+          </div>
+          <div id="form-errors" class="form-errors" hidden></div>
+          <form id="trial-form" novalidate>
             <div class="hp" aria-hidden="true">
               <label>Company website <input type="text" name="company_website" tabindex="-1" autocomplete="off"></label>
             </div>
@@ -185,57 +246,75 @@
             <label for="pay_range">Monthly price you would pay</label>
             <select id="pay_range" name="pay_range" required>
               <option value="" disabled selected>Select a range</option>
-              <option value="free_only">$0 / I would only use a free plan</option>
+              <option value="free_only">$0 / I would only use a $0 plan</option>
               <option value="9-19">$9–19</option>
               <option value="19-49">$19–49</option>
               <option value="49+">$49+</option>
             </select>
 
-            <label for="wanted_feature">Most wanted feature <span style="font-weight:500;color:var(--muted)">(optional)</span></label>
-            <textarea id="wanted_feature" name="wanted_feature" placeholder="e.g. blankets, style transfer, Printful / Gooten, bulk mockups…"></textarea>
+            <label for="wanted_feature">Most wanted feature <span class="optional">(optional)</span></label>
+            <textarea id="wanted_feature" name="wanted_feature" rows="3" placeholder="e.g. blankets, style transfer, Printful / Gooten, bulk mockups…"></textarea>
 
-            <div style="margin-top:18px">
-              <button class="btn btn-primary" id="submit-btn" type="submit">Reserve your trial</button>
-            </div>
+            <button class="btn btn-primary" id="submit-btn" type="submit">Reserve your trial</button>
             <p class="note">We’ll only use this to follow up about the early trial.</p>
           </form>
         </div>
       </div>
     </section>
 
-    <section class="alt" id="faq">
-      <div class="wrap faq">
+    <section class="faq" id="faq">
+      <div class="wrap">
         <h2>Questions</h2>
-        <details open>
-          <summary>Is the app in the Shopify App Store yet?</summary>
-          <p>Not yet. This page is for early trial interest while we validate demand. Submitting the form does not install anything on your store.</p>
-        </details>
-        <details>
-          <summary>How will I be charged?</summary>
-          <p>When the app is available, billing will run through the Shopify App Store. There is no separate card to enter on this page, and this form is not a charge.</p>
-        </details>
-        <details>
-          <summary>What does founding pricing mean?</summary>
-          <p>The first 20 stores to join the early trial will get a founding rate, to be confirmed in the $19–$49 per month range. We are not locking a final price or a launch date on this page.</p>
-        </details>
-        <details>
-          <summary>Do I need to get on a video call?</summary>
-          <p>No. Just send the form. If the trial is a fit, we will follow up by email.</p>
-        </details>
-        <details>
-          <summary>Which products is this for?</summary>
-          <p>Custom pet portraits and print-on-demand gifts — including mugs, blankets, pillows, T-shirts, and similar items sold on Shopify.</p>
-        </details>
-        <details>
-          <summary>Are the photos on this page real live previews?</summary>
-          <p>No. They are labeled illustrations, made to show the kind of before-and-after a shopper would see. Live quality will be proven in the trial, not claimed here.</p>
-        </details>
+        <div class="faq-list">
+          <details open>
+            <summary>Is the app in the Shopify App Store yet?</summary>
+            <p>Not yet. This page is for reserving an early trial. When the app is listed, billing and install will go through the Shopify App Store.</p>
+          </details>
+          <details>
+            <summary>Are the pictures on this page live renders?</summary>
+            <p>No. They are illustrations only — the same dog, with a simulated style and product preview. They are not a live render from the app, and not a fulfilled order.</p>
+          </details>
+          <details>
+            <summary>Do you charge per mockup or per order?</summary>
+            <p>No. Planned pricing is a flat $19, $49, or $99 a month, with no per-item fee. A 14-day trial is planned. Final terms follow the App Store listing.</p>
+          </details>
+          <details>
+            <summary>When does the trial start?</summary>
+            <p>We’re collecting reservations now and will email you when the trial is ready. This form does not start a subscription or a charge.</p>
+          </details>
+          <details>
+            <summary>What pets and products will the first version cover?</summary>
+            <p>The first library is built around pet portraits, starting with dogs, in eight styles and eight products: mug, T-shirt, pillow, hoodie, canvas, phone case, holiday ornament, and blanket.</p>
+          </details>
+          <details>
+            <summary>Will the previews look exactly like the printed item?</summary>
+            <p>They are meant to be a close preview of style and placement, including the curve of a mug or the drape of a shirt. They are still a preview, not a photograph of a shipped product.</p>
+          </details>
+        </div>
       </div>
     </section>
   </main>
-  <footer>
-    <div class="wrap">PawPreview is an early-trial project for Shopify merchants. It is not affiliated with or endorsed by Shopify.</div>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <div>
+        <p class="wordmark foot-mark"><img src="favicon.svg" alt="" width="22" height="22"> PawPreview</p>
+        <p>Illustration only on this page. Not affiliated with Shopify. Product photos are used under their respective licenses; see <a href="ATTRIBUTION.md">ATTRIBUTION.md</a>.</p>
+      </div>
+      <p class="foot-meta">© 2026 PawPreview. Early trial reservations only.</p>
+    </div>
   </footer>
-  <script src="js/trial.js"></script>
+
+  <dialog id="print-dialog" class="print-dialog">
+    <form method="dialog" class="print-head">
+      <h3 id="print-title">Print file</h3>
+      <button type="submit" class="btn btn-ghost btn-small" value="close">Close</button>
+    </form>
+    <img id="print-image" src="images/prints/mug-print-preview.jpg" alt="Print file preview with size and DPI">
+    <p class="print-cap">Checkerboard areas are transparent in the production file. Illustration only — not a fulfilled order.</p>
+  </dialog>
+
+  <script src="js/demo.js" defer></script>
+  <script src="js/trial.js" defer></script>
 </body>
 </html>
