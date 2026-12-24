@@ -53,7 +53,10 @@
   ];
 
   const state = { style: "watercolor", product: "mug" };
-  const manifest = { ready_styles: [], ready_mockups: [] };
+  const manifest = {
+    ready_styles: STYLES.map((s) => s.id),
+    ready_mockups: STYLES.flatMap((s) => PRODUCTS.map((p) => s.id + "--" + p.id))
+  };
 
   const stageImage = document.getElementById("stage-image");
   const stageStatus = document.getElementById("stage-status");
