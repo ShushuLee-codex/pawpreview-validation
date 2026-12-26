@@ -18,6 +18,7 @@
         <span>PawPreview</span>
       </a>
       <nav class="nav-links" aria-label="Primary">
+        <a href="#try-it">Try your photo</a>
         <a href="#how">How it works</a>
         <a href="#styles">Styles</a>
         <a href="#products">Products</a>
@@ -36,7 +37,7 @@
           <p class="lede">A shopper uploads a photo of their pet. PawPreview shows that same pet, in your styles, on the mug, shirt, or blanket you actually sell — so the order is for a gift they can already picture.</p>
           <div class="hero-actions">
             <a class="btn btn-primary" href="#reserve">Reserve your trial</a>
-            <a class="btn btn-ghost" href="#demo">See the preview</a>
+            <a class="btn btn-ghost" href="#try-it">Try your photo</a>
           </div>
           <p class="trust-line">Built for Shopify pet portrait and print-on-demand shops. No per-item fee. A 14-day trial is planned; final terms follow the App Store listing.</p>
         </div>
@@ -68,6 +69,57 @@
           <div class="picker">
             <p class="picker-label" id="product-label">Product</p>
             <div class="chips" id="product-chips" role="listbox" aria-labelledby="product-label"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <section class="tryit" id="try-it">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Try it here</p>
+          <h2>Try with your own pet photo</h2>
+          <p>Upload a pet photo, or start with a sample. Pick a style and a product to see an instant preview in your browser. Nothing is uploaded to a server.</p>
+        </div>
+        <div class="tryit-grid">
+          <div class="tryit-controls">
+            <div class="tryon-drop" id="tryon-drop" role="button" tabindex="0" aria-controls="tryon-file">
+              <strong>Upload a pet photo</strong>
+              <span>Drop a JPG, PNG, or WebP here, or click to choose a file.</span>
+              <input id="tryon-file" type="file" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp" hidden>
+            </div>
+
+            <p class="picker-label" id="tryon-sample-label">Or use a sample</p>
+            <div class="tryon-samples" id="tryon-samples" role="group" aria-labelledby="tryon-sample-label"></div>
+
+            <p class="picker-label" id="tryon-style-label">Style</p>
+            <div class="chips tryon-pills" id="tryon-styles" role="group" aria-labelledby="tryon-style-label"></div>
+
+            <p class="picker-label" id="tryon-product-label">Product</p>
+            <div class="chips tryon-pills" id="tryon-products" role="group" aria-labelledby="tryon-product-label"></div>
+
+            <div class="tryon-zoom">
+              <label class="picker-label" for="tryon-zoom">Zoom <span id="tryon-zoom-value">1.0×</span></label>
+              <input id="tryon-zoom" type="range" min="1" max="2" step="0.1" value="1">
+            </div>
+            <div class="tryon-actions">
+              <button type="button" class="btn btn-ghost btn-small" id="tryon-reset">Reset</button>
+              <button type="button" class="btn btn-primary btn-small" id="tryon-download">Download preview PNG</button>
+            </div>
+            <p class="tryon-status" id="tryon-status" role="status" aria-live="polite"></p>
+          </div>
+
+          <div class="tryit-stage">
+            <div class="tryon-stage-head">
+              <p class="stage-kicker">Live preview</p>
+              <p class="stage-status" id="tryon-caption">Watercolor × Mug</p>
+            </div>
+            <div class="tryon-frame">
+              <canvas id="tryon-canvas" width="1100" height="733" aria-label="Preview of the sample pet on a product"></canvas>
+            </div>
+            <p class="tryon-note">Instant browser preview (stylized mockup). The live Shopify app renders full high-resolution AI portraits &amp; print-ready files.</p>
+            <p class="tryon-reserve"><a class="btn btn-primary" href="#reserve">Reserve your trial</a></p>
           </div>
         </div>
       </div>
@@ -314,6 +366,7 @@
     <p class="print-cap">Checkerboard areas are transparent in the production file. Illustration only — not a fulfilled order.</p>
   </dialog>
 
+  <script src="js/tryon.js" defer></script>
   <script src="js/demo.js" defer></script>
   <script src="js/trial.js" defer></script>
 </body>
