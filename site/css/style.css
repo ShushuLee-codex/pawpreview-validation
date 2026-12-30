@@ -544,3 +544,23 @@ img, svg, video { max-width: 100%; }
   .tryit { padding: 48px 0; }
   .tryit-controls, .tryit-stage { padding: 16px; border-radius: 18px; }
 }
+
+/* Live background-removal loading indicator */
+.tryon-frame { position: relative; }
+.tryon-frame.is-loading::after {
+  content: "Removing background…";
+  position: absolute;
+  left: 50%;
+  bottom: 16px;
+  transform: translateX(-50%);
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: rgba(20, 20, 24, 0.84);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  backdrop-filter: blur(6px);
+  pointer-events: none;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.18);
+}
